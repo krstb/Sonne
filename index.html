@@ -194,45 +194,105 @@ function update() {
         }
 
         function getNextFullMoon(startDate) {
-    let checkDate = new Date(startDate);
-    let maxFraction = 0;
-    let bestDate = null;
-    let isRising = false;
+            const rad = Math.PI / 180;
+            const year = startDate.getFullYear() + startDate.getMonth() / 12 + startDate.getDate() / 365.25;
+            const k0 = Math.floor((year - 2000) * 12.3685) - 2;
 
-    // Wir suchen in den nächsten 32 Tagen stündlich
-    for (let i = 0; i < 32 * 24; i++) {
-        let date = new Date(checkDate.getTime() + i * 3600000);
-        let illumination = SunCalc.getMoonIllumination(date);
-        
-        // 1. Wir müssen warten, bis die Beleuchtung anfängt zu steigen
-        // (um nicht ein Maximum in der unmittelbaren Vergangenheit zu fangen)
-        if (i > 0) {
-            let prevDate = new Date(date.getTime() - 3600000);
-            let prevIllum = SunCalc.getMoonIllumination(prevDate);
-            if (illumination.fraction > prevIllum.fraction) {
-                isRising = true;
+            function calcFullMoonDate(k) {
+                const T = k / 1236.85;
+                const T2 = T * T;
+                const T3 = T2 * T;
+                const T4 = T3 * T;
+
+                let JDE = 2451550.09766 + 29.530588861 * k
+                        + 0.00015437 * T2
+                        - 0.000000150 * T3
+                        + 0.00000000073 * T4;
+
+                const E = 1 - 0.002516 * T - 0.0000074 * T2;
+                const E2 = E * E;
+
+                const M = (2.5534 + 29.10535670 * k - 0.0000014 * T2 - 0.00000011 * T3) * rad;
+                const Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T3 - 0.000000058 * T4) * rad;
+                const F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4) * rad;
+                const O = (124.7746 - 1.56375588 * k + 0.0020672 * T2 + 0.00000215 * T3) * rad;
+
+                JDE += -0.40614 * Math.sin(Mp)
+                     + 0.17302 * E * Math.sin(M)
+                     + 0.01614 * Math.sin(2 * Mp)
+                     + 0.01043 * Math.sin(2 * F)
+                     + 0.00734 * E * Math.sin(Mp - M)
+                     - 0.00515 * E * Math.sin(Mp + M)
+                     + 0.00209 * E2 * Math.sin(2 * M)
+                     - 0.00111 * Math.sin(Mp - 2 * F)
+                     - 0.00057 * Math.sin(Mp + 2 * F)
+                     + 0.00056 * E * Math.sin(2 * Mp + M)
+                     - 0.00042 * Math.sin(3 * Mp)
+                     + 0.00042 * E * Math.sin(M + 2 * F)
+                     + 0.00038 * E * Math.sin(M - 2 * F)
+                     - 0.00024 * E * Math.sin(2 * Mp - M)
+                     - 0.00017 * Math.sin(O)
+                     - 0.00007 * Math.sin(Mp + 2 * M)
+                     + 0.00004 * Math.sin(2 * Mp - 2 * F)
+                     + 0.00004 * Math.sin(3 * M)
+                     + 0.00003 * Math.sin(Mp + M - 2 * F)
+                     + 0.00003 * Math.sin(2 * Mp + 2 * F)
+                     - 0.00003 * Math.sin(Mp + M + 2 * F)
+                     + 0.00003 * Math.sin(Mp - M + 2 * F)
+                     - 0.00002 * Math.sin(Mp - M - 2 * F)
+                     - 0.00002 * Math.sin(3 * Mp + M)
+                     + 0.00002 * Math.sin(4 * Mp);
+
+                const A1 = (299.77 + 0.107408 * k - 0.009173 * T2) * rad;
+                const A2 = (251.88 + 0.016321 * k) * rad;
+                const A3 = (251.83 + 26.651886 * k) * rad;
+                const A4 = (349.42 + 36.412478 * k) * rad;
+                const A5 = (84.66 + 18.206239 * k) * rad;
+                const A6 = (141.74 + 53.303771 * k) * rad;
+                const A7 = (207.14 + 2.453732 * k) * rad;
+                const A8 = (154.84 + 7.306860 * k) * rad;
+                const A9 = (34.52 + 27.261239 * k) * rad;
+                const A10 = (207.19 + 0.121824 * k) * rad;
+                const A11 = (291.34 + 1.844379 * k) * rad;
+                const A12 = (161.72 + 24.198154 * k) * rad;
+                const A13 = (239.56 + 25.513099 * k) * rad;
+                const A14 = (331.55 + 3.592518 * k) * rad;
+
+                JDE += 0.000325 * Math.sin(A1)
+                     + 0.000165 * Math.sin(A2)
+                     + 0.000164 * Math.sin(A3)
+                     + 0.000126 * Math.sin(A4)
+                     + 0.000110 * Math.sin(A5)
+                     + 0.000062 * Math.sin(A6)
+                     + 0.000060 * Math.sin(A7)
+                     + 0.000056 * Math.sin(A8)
+                     + 0.000047 * Math.sin(A9)
+                     + 0.000042 * Math.sin(A10)
+                     + 0.000040 * Math.sin(A11)
+                     + 0.000037 * Math.sin(A12)
+                     + 0.000035 * Math.sin(A13)
+                     + 0.000023 * Math.sin(A14);
+
+                const deltaT = 69.2 / 86400; // TT - UTC (ca. 69,2 s für 2026/2027)
+                const jdUtc = JDE - deltaT;
+                return new Date((jdUtc - 2440587.5) * 86400000);
             }
-        }
 
-        // 2. Wenn sie steigt, suchen wir den höchsten Punkt
-        if (isRising) {
-            if (illumination.fraction > maxFraction) {
-                maxFraction = illumination.fraction;
-                bestDate = date;
-            } else if (maxFraction > 0.98) { 
-                // Sobald die Beleuchtung wieder sinkt UND wir über 98% waren, 
-                // haben wir den Vollmond gefunden.
-                break;
+            let bestDate = null;
+            for (let n = k0; n < k0 + 6; n++) {
+                const candidate = calcFullMoonDate(n + 0.5);
+                if (candidate >= startDate) {
+                    bestDate = candidate;
+                    break;
+                }
             }
-        }
-    }
 
-    if (bestDate) {
-        return bestDate.toLocaleDateString('de-DE') + ' ' + 
-               bestDate.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
-    }
-    return "Berechne...";
-}
+            if (bestDate) {
+                return bestDate.toLocaleDateString('de-DE') + ' ' +
+                       bestDate.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }
+            return "Berechne...";
+        }
 
 
         function getPlanetRealPos(id, date) {
