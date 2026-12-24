@@ -111,6 +111,18 @@
                         </svg>
                     </div>
                 </div>
+                <div class="card p-4 shadow-md">
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-slate-200 rounded-md py-2 px-2">
+                            <p class="text-[10px] text-amber-700 uppercase font-black tracking-wider">Sommersonnenwende</p>
+                            <p id="summer-solstice" class="text-xs font-bold text-slate-800 mt-0.5">--.--.----</p>
+                        </div>
+                        <div class="bg-slate-200 rounded-md py-2 px-2">
+                            <p class="text-[10px] text-sky-700 uppercase font-black tracking-wider">Wintersonnenwende</p>
+                            <p id="winter-solstice" class="text-xs font-bold text-slate-800 mt-0.5">--.--.----</p>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div id="moon-view" class="hidden space-y-4">
@@ -119,9 +131,15 @@
                         <div id="moon-phase-emoji" class="text-5xl">🌑</div>
                         <div class="text-right">
                             <p id="moon-phase-text" class="text-sm font-black uppercase tracking-tighter text-slate-800"></p>
-                            <div class="mt-2 py-1 px-3 bg-slate-200 rounded-md">
-                                <p class="text-sm text-slate-500 uppercase font-bold">Vollmond am</p>
-                                <p id="next-full-moon" class="text-sm font-bold text-sky-700"></p>
+                            <div class="mt-2 py-1 px-3 bg-slate-200 rounded-md space-y-1">
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase font-bold">Letzter Vollmond</p>
+                                    <p id="prev-full-moon" class="text-sm font-bold text-slate-600"></p>
+                                </div>
+                                <div class="border-t border-slate-300 pt-1">
+                                    <p class="text-xs text-slate-500 uppercase font-bold">Nächster Vollmond</p>
+                                    <p id="next-full-moon" class="text-sm font-bold text-sky-700"></p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -178,25 +196,27 @@
         let autoUpdateActive = true;
 
         // Hilfsfunktion zur Formatierung
-function toDMS(deg) {
-    const d = Math.floor(Math.abs(deg));
-    const m = Math.floor((Math.abs(deg) - d) * 60);
-    const s = Math.round(((Math.abs(deg) - d) * 60 - m) * 60);
-    return `${deg < 0 ? '-' : ''}${d}°${m}'${s}"`;
-}
+        function toDMS(deg) {
+            const d = Math.floor(Math.abs(deg));
+            const m = Math.floor((Math.abs(deg) - d) * 60);
+            const s = Math.round(((Math.abs(deg) - d) * 60 - m) * 60);
+            return `${deg < 0 ? '-' : ''}${d}°${m}'${s}"`;
+        }
 
-function updateStatusDisplay() {
-    const statusDiv = document.getElementById('gps-status');
-    const label = isGpsActive ? "🟢 GPS AKTIV" : (LAT === stdLat ? "🔴 STADTBERGEN" : "🔴 GESPEICHERT");
-    statusDiv.className = isGpsActive ? "gps-active" : "gps-fallback";
-    // Änderung hier: Nutzt nun toDMS für die Standort-Koordinaten
-    statusDiv.innerHTML = `${label} <span style="opacity:0.7; font-size:0.6rem; margin-left:5px;">${toDMS(LAT)} , ${toDMS(LON)}</span>`;
-}
+        function formatDateDDMMYYYY(date) {
+            return date.toLocaleDateString('de-DE', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
 
-function update() {
-    // ... (Logik für Sonne/Mond/Planeten nutzt ebenfalls toDMS wie zuvor beschrieben)
-}
-
+        function updateStatusDisplay() {
+            const statusDiv = document.getElementById('gps-status');
+            const label = isGpsActive ? "🟢 GPS AKTIV" : (LAT === stdLat ? "🔴 STADTBERGEN" : "🔴 GESPEICHERT");
+            statusDiv.className = isGpsActive ? "gps-active" : "gps-fallback";
+            statusDiv.innerHTML = `${label} <span style="opacity:0.7; font-size:0.6rem; margin-left:5px;">${toDMS(LAT)} , ${toDMS(LON)}</span>`;
+        }
 
         function updateLocation() {
             if (navigator.geolocation) {
@@ -280,6 +300,72 @@ function update() {
                 <line x1="44" y1="44" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.color}" stroke-width="2.2" stroke-linecap="round" opacity="${coords.opacity}" />
                 <circle cx="${coords.cx}" cy="${coords.cy}" r="4" fill="${coords.color}" opacity="${coords.opacity}" />
             </svg>`;
+        }
+
+        function calcSolsticeMeeus(year, isSummer) {
+            const rad = Math.PI / 180;
+            const k = (year - 2000) / 1000;
+
+            let JDE;
+            if (isSummer) {
+                JDE = 2451716.56767
+                    + 365241.62603 * k
+                    + 0.00325 * k * k
+                    + 0.000088 * k * k * k
+                    - 0.00000045 * k * k * k * k;
+            } else {
+                JDE = 2451897.79582
+                    + 365242.01767 * k
+                    - 0.11575 * k * k
+                    + 0.00337 * k * k * k
+                    + 0.000078 * k * k * k * k;
+            }
+
+            const T = (JDE - 2451545.0) / 36525;
+            const W = (35999.373 * T - 2.47) * rad;
+            const dLambda = 1 + 0.0334 * Math.cos(W) + 0.0007 * Math.cos(2 * W);
+
+            let S = 0;
+            const coeffs = [
+                [485, 324.96, 1934.136],
+                [203, 337.23, 32964.467],
+                [199, 342.08, 20.186],
+                [182, 27.85, 445267.112],
+                [156, 73.14, 45036.886],
+                [136, 171.52, 22518.443],
+                [77, 222.54, 65928.934],
+                [74, 296.72, 3034.906],
+                [70, 243.58, 9037.513],
+                [58, 119.81, 33718.147],
+                [52, 297.17, 150.678],
+                [50, 21.02, 2281.226],
+                [45, 247.54, 29929.792],
+                [44, 325.15, 31555.956],
+                [29, 60.93, 4443.417],
+                [18, 155.12, 67555.328],
+                [17, 288.79, 4562.452],
+                [16, 198.04, 62894.029],
+                [14, 199.76, 31436.921],
+                [13, 95.39, 14577.848],
+                [12, 287.11, 31931.756],
+                [11, 320.81, 34777.259],
+                [10, 227.73, 1222.114],
+                [7, 15.45, 16859.074]
+            ];
+
+            for (const [A, B, C] of coeffs) {
+                S += A * Math.cos((B + C * T) * rad);
+            }
+
+            JDE += (0.00001 * S) / dLambda;
+            const deltaT = 69.2 / 86400;
+            const jdUtc = JDE - deltaT;
+            return new Date((jdUtc - 2440587.5) * 86400000);
+        }
+
+        function getSolsticeText(year, isSummer) {
+            const d = calcSolsticeMeeus(year, isSummer);
+            return `${formatDateDDMMYYYY(d)} ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`;
         }
 
         function calcMoonPhaseMeeus(k) {
@@ -407,7 +493,27 @@ function update() {
             }
 
             if (bestDate) {
-                return bestDate.toLocaleDateString('de-DE') + ' ' +
+                return formatDateDDMMYYYY(bestDate) + ' ' +
+                       bestDate.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }
+            return "Berechne...";
+        }
+
+        function getPrevFullMoon(startDate) {
+            const year = startDate.getFullYear() + startDate.getMonth() / 12 + startDate.getDate() / 365.25;
+            const k0 = Math.floor((year - 2000) * 12.3685) + 2;
+
+            let bestDate = null;
+            for (let n = k0; n > k0 - 6; n--) {
+                const candidate = calcMoonPhaseMeeus(n + 0.5);
+                if (candidate <= startDate) {
+                    bestDate = candidate;
+                    break;
+                }
+            }
+
+            if (bestDate) {
+                return formatDateDDMMYYYY(bestDate) + ' ' +
                        bestDate.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             }
             return "Berechne...";
@@ -418,21 +524,6 @@ function update() {
             const year = targetDate.getFullYear() + targetDate.getMonth() / 12 + targetDate.getDate() / 365.25;
             const k0 = Math.floor((year - 2000) * 12.3685) - 2;
             const targetMs = targetDate.getTime();
-
-            for (let n = k0; n < k0 + 6; n++) {
-                const fullMoonMs = calcMoonPhaseMeeus(n + 0.5).getTime();
-                if (Math.abs(targetMs - fullMoonMs) <= twelveHoursMs) {
-                    return { emoji: '🌕', name: 'Vollmond' };
-                }
-                const newMoonMs = calcMoonPhaseMeeus(n).getTime();
-                if (Math.abs(targetMs - newMoonMs) <= twelveHoursMs) {
-                    return { emoji: '🌑', name: 'Neumond' };
-                }
-            }
-
-            if (fraction >= 0.97) {
-                return { emoji: '🌕', name: 'Vollmond' };
-            }
 
             let prevEventType = 'new';
             let prevEventMs = -Infinity;
@@ -449,12 +540,31 @@ function update() {
                 }
             }
 
-            if (prevEventType === 'new') {
+            const isWaxing = prevEventType === 'new';
+            const trendSymbol = isWaxing ? '↑' : '↓';
+            const trendWord = isWaxing ? 'zunehmend' : 'abnehmend';
+
+            for (let n = k0; n < k0 + 6; n++) {
+                const fullMoonMs = calcMoonPhaseMeeus(n + 0.5).getTime();
+                if (Math.abs(targetMs - fullMoonMs) <= twelveHoursMs) {
+                    return { emoji: '🌕', name: 'Vollmond', trend: trendSymbol, trendWord };
+                }
+                const newMoonMs = calcMoonPhaseMeeus(n).getTime();
+                if (Math.abs(targetMs - newMoonMs) <= twelveHoursMs) {
+                    return { emoji: '🌑', name: 'Neumond', trend: trendSymbol, trendWord };
+                }
+            }
+
+            if (fraction >= 0.97) {
+                return { emoji: '🌕', name: 'Vollmond', trend: trendSymbol, trendWord };
+            }
+
+            if (isWaxing) {
                 const emoji = fraction < 0.35 ? '🌒' : (fraction < 0.65 ? '🌓' : '🌔');
-                return { emoji, name: 'Zunehmend' };
+                return { emoji, name: 'Zunehmend', trend: trendSymbol, trendWord };
             } else {
                 const emoji = fraction > 0.65 ? '🌖' : (fraction > 0.35 ? '🌗' : '🌘');
-                return { emoji, name: 'Abnehmend' };
+                return { emoji, name: 'Abnehmend', trend: trendSymbol, trendWord };
             }
         }
 
@@ -518,7 +628,6 @@ function update() {
             updateBodyArc('moon-arc-dot', 'moon-arc-line', altitudeDeg, '#475569', '#94a3b8');
         }
 
-
         function getPlanetRealPos(id, date) {
             const d = (date.getTime() / 86400000) - (new Date('2000-01-01T12:00:00Z').getTime() / 86400000);
             const rev = x => x - Math.floor(x / 360.0) * 360.0;
@@ -577,6 +686,10 @@ function update() {
             updateSunArc(sAlt);
             updateCompassSvg('sun-compass-dot', 'sun-compass-line', sAz, sAlt >= 0, '#f59e0b', '#64748b');
 
+            const refYear = isNaN(targetDate.getTime()) ? new Date().getFullYear() : targetDate.getFullYear();
+            document.getElementById('summer-solstice').textContent = getSolsticeText(refYear, true);
+            document.getElementById('winter-solstice').textContent = getSolsticeText(refYear, false);
+
             const mAlt = Math.round(mP.altitude * 180/Math.PI);
             const mAz = Math.round(mP.azimuth * 180/Math.PI + 180);
             document.getElementById('moon-altitude').textContent = mAlt + '°';
@@ -587,7 +700,8 @@ function update() {
             const phaseInfo = getMoonPhaseDisplay(targetDate, mI.fraction);
             const illumPct = Math.round(mI.fraction * 100);
             document.getElementById('moon-phase-emoji').textContent = phaseInfo.emoji;
-            document.getElementById('moon-phase-text').textContent = `${phaseInfo.name} (${illumPct}%)`;
+            document.getElementById('moon-phase-text').textContent = `${phaseInfo.name} (${illumPct}% ${phaseInfo.trend})`;
+            document.getElementById('prev-full-moon').textContent = getPrevFullMoon(targetDate);
             document.getElementById('next-full-moon').textContent = getNextFullMoon(targetDate);
 
             if(currentView === 'planet') {
