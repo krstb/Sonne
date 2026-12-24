@@ -302,65 +302,54 @@
             </svg>`;
         }
 
-        function calcSolsticeMeeus(year, isSummer) {
+        function getSunDeclinationRad(date) {
             const rad = Math.PI / 180;
-            const k = (year - 2000) / 1000;
+            const d = (date.getTime() / 86400000) - (Date.UTC(2000, 0, 1, 12, 0, 0) / 86400000);
+            const g = rad * (357.529 + 0.98560028 * d);
+            const q = rad * (280.459 + 0.98564736 * d);
+            const L = q + rad * (1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g));
+            const e = rad * (23.439 - 0.00000036 * d);
+            return Math.asin(Math.sin(e) * Math.sin(L));
+        }
 
-            let JDE;
-            if (isSummer) {
-                JDE = 2451716.56767
-                    + 365241.62603 * k
-                    + 0.00325 * k * k
-                    + 0.000088 * k * k * k
-                    - 0.00000045 * k * k * k * k;
-            } else {
-                JDE = 2451897.79582
-                    + 365242.01767 * k
-                    - 0.11575 * k * k
-                    + 0.00337 * k * k * k
-                    + 0.000078 * k * k * k * k;
+        function calcSolsticeMeeus(year, isSummer) {
+            const start = isSummer
+                ? Date.UTC(year, 5, 15, 0, 0, 0)
+                : Date.UTC(year, 11, 15, 0, 0, 0);
+            const end = isSummer
+                ? Date.UTC(year, 5, 27, 0, 0, 0)
+                : Date.UTC(year, 11, 27, 0, 0, 0);
+
+            const stepMs = 6 * 3600 * 1000;
+            let bestMs = start;
+            let bestDec = getSunDeclinationRad(new Date(start));
+
+            for (let t = start + stepMs; t <= end; t += stepMs) {
+                const dec = getSunDeclinationRad(new Date(t));
+                const isBetter = isSummer ? (dec > bestDec) : (dec < bestDec);
+                if (isBetter) {
+                    bestDec = dec;
+                    bestMs = t;
+                }
             }
 
-            const T = (JDE - 2451545.0) / 36525;
-            const W = (35999.373 * T - 2.47) * rad;
-            const dLambda = 1 + 0.0334 * Math.cos(W) + 0.0007 * Math.cos(2 * W);
-
-            let S = 0;
-            const coeffs = [
-                [485, 324.96, 1934.136],
-                [203, 337.23, 32964.467],
-                [199, 342.08, 20.186],
-                [182, 27.85, 445267.112],
-                [156, 73.14, 45036.886],
-                [136, 171.52, 22518.443],
-                [77, 222.54, 65928.934],
-                [74, 296.72, 3034.906],
-                [70, 243.58, 9037.513],
-                [58, 119.81, 33718.147],
-                [52, 297.17, 150.678],
-                [50, 21.02, 2281.226],
-                [45, 247.54, 29929.792],
-                [44, 325.15, 31555.956],
-                [29, 60.93, 4443.417],
-                [18, 155.12, 67555.328],
-                [17, 288.79, 4562.452],
-                [16, 198.04, 62894.029],
-                [14, 199.76, 31436.921],
-                [13, 95.39, 14577.848],
-                [12, 287.11, 31931.756],
-                [11, 320.81, 34777.259],
-                [10, 227.73, 1222.114],
-                [7, 15.45, 16859.074]
-            ];
-
-            for (const [A, B, C] of coeffs) {
-                S += A * Math.cos((B + C * T) * rad);
+            // Feinsuche im 1-Minuten-Raster um das Extremum
+            let low = bestMs - stepMs;
+            let high = bestMs + stepMs;
+            while (high - low > 60 * 1000) {
+                const m1 = low + Math.floor((high - low) / 3);
+                const m2 = high - Math.floor((high - low) / 3);
+                const d1 = getSunDeclinationRad(new Date(m1));
+                const d2 = getSunDeclinationRad(new Date(m2));
+                const m1Better = isSummer ? (d1 > d2) : (d1 < d2);
+                if (m1Better) {
+                    high = m2;
+                } else {
+                    low = m1;
+                }
             }
 
-            JDE += (0.00001 * S) / dLambda;
-            const deltaT = 69.2 / 86400;
-            const jdUtc = JDE - deltaT;
-            return new Date((jdUtc - 2440587.5) * 86400000);
+            return new Date(Math.round((low + high) / 2));
         }
 
         function getSolsticeText(year, isSummer) {
