@@ -39,8 +39,6 @@
         .tab-active-planet { background: #06b6d4; color: #ffffff; font-weight: 700; border-radius: 0.75rem; }
         .tab-inactive { color: #94a3b8; }
         input { color-scheme: dark; border: 1px solid #475569 !important; background: #334155; }
-        .altitude-meter { width: 14px; height: 45px; background: #e2e8f0; border-radius: 6px; overflow: hidden; position: relative; border: 1px solid #cbd5e1; }
-        .altitude-fill { position: absolute; bottom: 0; width: 100%; transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
         #gps-status { font-size: 0.65rem; font-weight: bold; margin-bottom: 1rem; padding: 4px 10px; border-radius: 20px; display: inline-block; }
         .gps-active { background: #064e3b; color: #34d399; border: 1px solid #059669; }
         .gps-fallback { background: #450a0a; color: #f87171; border: 1px solid #b91c1c; }
@@ -84,12 +82,33 @@
                         </div>
                     </div>
                 </div>
-                <div class="card p-4 flex items-center space-x-5 shadow-md">
-                    <div class="altitude-meter"><div id="sun-alt-fill" class="altitude-fill bg-amber-500"></div></div>
-                    <div class="text-left">
+                <div class="card p-4 flex items-center justify-between gap-2 shadow-md">
+                    <div class="text-left min-w-0">
                         <span class="text-sm text-amber-600 uppercase font-black">Sonnenstand</span>
-                        <p class="text-sm font-bold text-slate-700" id="sun-azimuth">--</p>
-                        <p class="text-sm text-slate-500 font-medium">Höhe: <span id="sun-altitude" class="text-amber-600 font-bold">--</span></p>
+                        <p class="text-sm font-bold text-slate-700 whitespace-nowrap" id="sun-azimuth">--</p>
+                        <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span id="sun-altitude" class="text-amber-600 font-bold">--</span></p>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <svg id="sun-compass" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
+                            <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
+                            <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
+                            <line x1="44" y1="68" x2="44" y2="72" stroke="#94a3b8" stroke-width="1.5" />
+                            <line x1="16" y1="44" x2="20" y2="44" stroke="#94a3b8" stroke-width="1.5" />
+                            <line x1="68" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="1.5" />
+                            <text x="44" y="11.5" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">N</text>
+                            <text x="79.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">O</text>
+                            <text x="44" y="84.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">S</text>
+                            <text x="8.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">W</text>
+                            <line id="sun-compass-line" x1="44" y1="44" x2="44" y2="24" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" />
+                            <circle id="sun-compass-dot" cx="44" cy="24" r="4" fill="#f59e0b" />
+                        </svg>
+                        <svg id="sun-arc" viewBox="0 0 140 86" class="w-28 h-20 flex-shrink-0" aria-hidden="true">
+                            <line x1="10" y1="64" x2="130" y2="64" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="70" y1="8" x2="70" y2="14" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+                            <path d="M 16 64 A 54 54 0 0 1 124 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+                            <line id="sun-arc-line" x1="70" y1="64" x2="70" y2="10" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <circle id="sun-arc-dot" cx="70" cy="10" r="6" fill="#f59e0b" />
+                        </svg>
                     </div>
                 </div>
             </div>
@@ -107,12 +126,33 @@
                         </div>
                     </div>
                 </div>
-                <div class="card p-4 flex items-center space-x-5 shadow-md">
-                    <div class="altitude-meter"><div id="moon-alt-fill" class="altitude-fill bg-slate-400"></div></div>
-                    <div class="text-left">
+                <div class="card p-4 flex items-center justify-between gap-2 shadow-md">
+                    <div class="text-left min-w-0">
                         <span class="text-sm text-slate-500 uppercase font-black">Mondstand</span>
-                        <p class="text-sm font-bold text-slate-700" id="moon-azimuth">--</p>
-                        <p class="text-sm text-slate-500 font-medium">Höhe: <span id="moon-altitude" class="text-slate-700 font-bold">--</span></p>
+                        <p class="text-sm font-bold text-slate-700 whitespace-nowrap" id="moon-azimuth">--</p>
+                        <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span id="moon-altitude" class="text-slate-700 font-bold">--</span></p>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <svg id="moon-compass" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
+                            <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
+                            <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
+                            <line x1="44" y1="68" x2="44" y2="72" stroke="#94a3b8" stroke-width="1.5" />
+                            <line x1="16" y1="44" x2="20" y2="44" stroke="#94a3b8" stroke-width="1.5" />
+                            <line x1="68" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="1.5" />
+                            <text x="44" y="11.5" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">N</text>
+                            <text x="79.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">O</text>
+                            <text x="44" y="84.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">S</text>
+                            <text x="8.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">W</text>
+                            <line id="moon-compass-line" x1="44" y1="44" x2="44" y2="24" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
+                            <circle id="moon-compass-dot" cx="44" cy="24" r="4" fill="#64748b" />
+                        </svg>
+                        <svg id="moon-arc" viewBox="0 0 140 86" class="w-28 h-20 flex-shrink-0" aria-hidden="true">
+                            <line x1="10" y1="64" x2="130" y2="64" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="70" y1="8" x2="70" y2="14" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+                            <path d="M 16 64 A 54 54 0 0 1 124 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+                            <line id="moon-arc-line" x1="70" y1="64" x2="70" y2="10" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+                            <circle id="moon-arc-dot" cx="70" cy="10" r="6" fill="#64748b" />
+                        </svg>
                     </div>
                 </div>
             </div>
@@ -191,6 +231,55 @@ function update() {
         function getCompass(deg) {
             const s = ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
             return s[(Math.floor((deg / 22.5) + 0.5) % 16)];
+        }
+
+        function computeCompassCoords(azimuthDeg, isAboveHorizon, activeColor, inactiveColor) {
+            const cxCenter = 44;
+            const cyCenter = 44;
+            const radius = 20;
+            const rad = ((azimuthDeg % 360) + 360) % 360 * Math.PI / 180;
+            const cx = cxCenter + radius * Math.sin(rad);
+            const cy = cyCenter - radius * Math.cos(rad);
+            const color = isAboveHorizon ? activeColor : inactiveColor;
+            const opacity = isAboveHorizon ? '1' : '0.55';
+            return { cx: cx.toFixed(1), cy: cy.toFixed(1), color, opacity };
+        }
+
+        function updateCompassSvg(dotId, lineId, azimuthDeg, isAboveHorizon, activeColor, inactiveColor) {
+            const dot = document.getElementById(dotId);
+            const line = document.getElementById(lineId);
+            const coords = computeCompassCoords(azimuthDeg, isAboveHorizon, activeColor, inactiveColor);
+            if (dot) {
+                dot.setAttribute('cx', coords.cx);
+                dot.setAttribute('cy', coords.cy);
+                dot.setAttribute('fill', coords.color);
+                dot.setAttribute('opacity', coords.opacity);
+            }
+            if (line) {
+                line.setAttribute('x1', '44');
+                line.setAttribute('y1', '44');
+                line.setAttribute('x2', coords.cx);
+                line.setAttribute('y2', coords.cy);
+                line.setAttribute('stroke', coords.color);
+                line.setAttribute('opacity', coords.opacity);
+            }
+        }
+
+        function getCompassSvg(azimuthDeg, isAboveHorizon, activeColor, inactiveColor) {
+            const coords = computeCompassCoords(azimuthDeg, isAboveHorizon, activeColor, inactiveColor);
+            return `<svg viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
+                <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
+                <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="44" y1="68" x2="44" y2="72" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="16" y1="44" x2="20" y2="44" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="68" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="1.5" />
+                <text x="44" y="11.5" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">N</text>
+                <text x="79.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">O</text>
+                <text x="44" y="84.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">S</text>
+                <text x="8.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">W</text>
+                <line x1="44" y1="44" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.color}" stroke-width="2.2" stroke-linecap="round" opacity="${coords.opacity}" />
+                <circle cx="${coords.cx}" cy="${coords.cy}" r="4" fill="${coords.color}" opacity="${coords.opacity}" />
+            </svg>`;
         }
 
         function calcMoonPhaseMeeus(k) {
@@ -330,7 +419,6 @@ function update() {
             const k0 = Math.floor((year - 2000) * 12.3685) - 2;
             const targetMs = targetDate.getTime();
 
-            // Prüfen, ob targetDate innerhalb ±12 h um einen Vollmond oder Neumond liegt
             for (let n = k0; n < k0 + 6; n++) {
                 const fullMoonMs = calcMoonPhaseMeeus(n + 0.5).getTime();
                 if (Math.abs(targetMs - fullMoonMs) <= twelveHoursMs) {
@@ -342,7 +430,6 @@ function update() {
                 }
             }
 
-            // Ansonsten bestimmen, ob der letzte Durchgang ein Neumond (→ Zunehmend) oder Vollmond (→ Abnehmend) war
             let prevEventType = 'new';
             let prevEventMs = -Infinity;
             for (let n = k0; n < k0 + 6; n++) {
@@ -365,6 +452,66 @@ function update() {
                 const emoji = fraction > 0.65 ? '🌖' : (fraction > 0.35 ? '🌗' : '🌘');
                 return { emoji, name: 'Abnehmend' };
             }
+        }
+
+        function computeArcDotCoords(altitudeDeg, activeColor, inactiveColor) {
+            const cxCenter = 70;
+            const cyHorizon = 64;
+            const radius = 54;
+            const clampedAlt = Math.max(-25, Math.min(90, altitudeDeg));
+
+            if (clampedAlt >= 0) {
+                const rad = clampedAlt * Math.PI / 180;
+                const cx = cxCenter - radius * Math.cos(rad);
+                const cy = cyHorizon - radius * Math.sin(rad);
+                return { cx: cx.toFixed(1), cy: cy.toFixed(1), fill: activeColor, opacity: '1', showLine: true };
+            } else {
+                const depthRatio = Math.min(1, Math.abs(clampedAlt) / 25);
+                const cy = cyHorizon + 5 + depthRatio * 12;
+                return { cx: cxCenter.toFixed(1), cy: cy.toFixed(1), fill: inactiveColor, opacity: '0.65', showLine: false };
+            }
+        }
+
+        function updateBodyArc(dotId, lineId, altitudeDeg, activeColor, inactiveColor) {
+            const dot = document.getElementById(dotId);
+            const line = document.getElementById(lineId);
+            const coords = computeArcDotCoords(altitudeDeg, activeColor, inactiveColor);
+            if (dot) {
+                dot.setAttribute('cx', coords.cx);
+                dot.setAttribute('cy', coords.cy);
+                dot.setAttribute('fill', coords.fill);
+                dot.setAttribute('opacity', coords.opacity);
+            }
+            if (line) {
+                line.setAttribute('x1', '70');
+                line.setAttribute('y1', '64');
+                line.setAttribute('x2', coords.cx);
+                line.setAttribute('y2', coords.cy);
+                line.setAttribute('stroke', coords.fill);
+                line.setAttribute('opacity', coords.showLine ? coords.opacity : '0');
+            }
+        }
+
+        function getBodyArcSvg(altitudeDeg, activeColor, inactiveColor) {
+            const coords = computeArcDotCoords(altitudeDeg, activeColor, inactiveColor);
+            const lineMarkup = coords.showLine
+                ? `<line x1="70" y1="64" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.fill}" stroke-width="2" stroke-linecap="round" opacity="${coords.opacity}" />`
+                : '';
+            return `<svg viewBox="0 0 140 86" class="w-28 h-20 flex-shrink-0" aria-hidden="true">
+                <line x1="10" y1="64" x2="130" y2="64" stroke="#94a3b8" stroke-width="2" />
+                <line x1="70" y1="8" x2="70" y2="14" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+                <path d="M 16 64 A 54 54 0 0 1 124 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+                ${lineMarkup}
+                <circle cx="${coords.cx}" cy="${coords.cy}" r="6" fill="${coords.fill}" opacity="${coords.opacity}" />
+            </svg>`;
+        }
+
+        function updateSunArc(altitudeDeg) {
+            updateBodyArc('sun-arc-dot', 'sun-arc-line', altitudeDeg, '#f59e0b', '#64748b');
+        }
+
+        function updateMoonArc(altitudeDeg) {
+            updateBodyArc('moon-arc-dot', 'moon-arc-line', altitudeDeg, '#475569', '#94a3b8');
         }
 
 
@@ -420,14 +567,18 @@ function update() {
             document.getElementById('sun-transit').textContent = sT.solarNoon.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
             
             const sAlt = Math.round(sP.altitude * 180/Math.PI);
+            const sAz = Math.round(sP.azimuth * 180/Math.PI + 180);
             document.getElementById('sun-altitude').textContent = sAlt + '°';
-            document.getElementById('sun-alt-fill').style.height = Math.max(0, sAlt) / 90 * 100 + '%';
-            document.getElementById('sun-azimuth').textContent = getCompass(sP.azimuth * 180/Math.PI + 180) + ' (' + Math.round(sP.azimuth * 180/Math.PI + 180) + '°)';
+            document.getElementById('sun-azimuth').textContent = getCompass(sAz) + ' (' + sAz + '°)';
+            updateSunArc(sAlt);
+            updateCompassSvg('sun-compass-dot', 'sun-compass-line', sAz, sAlt >= 0, '#f59e0b', '#64748b');
 
             const mAlt = Math.round(mP.altitude * 180/Math.PI);
+            const mAz = Math.round(mP.azimuth * 180/Math.PI + 180);
             document.getElementById('moon-altitude').textContent = mAlt + '°';
-            document.getElementById('moon-alt-fill').style.height = Math.max(0, mAlt) / 90 * 100 + '%';
-            document.getElementById('moon-azimuth').textContent = getCompass(mP.azimuth * 180/Math.PI + 180) + ' (' + Math.round(mP.azimuth * 180/Math.PI + 180) + '°)';
+            document.getElementById('moon-azimuth').textContent = getCompass(mAz) + ' (' + mAz + '°)';
+            updateMoonArc(mAlt);
+            updateCompassSvg('moon-compass-dot', 'moon-compass-line', mAz, mAlt >= 0, '#475569', '#94a3b8');
             
             const phaseInfo = getMoonPhaseDisplay(targetDate, mI.fraction);
             const illumPct = Math.round(mI.fraction * 100);
@@ -445,12 +596,16 @@ function update() {
                 document.getElementById('planet-view').innerHTML = ps.map(p => {
                     const pos = getPlanetRealPos(p.id, targetDate);
                     const h = Math.round(pos.altitude);
-                    return `<div class="card p-3 flex items-center space-x-5 shadow-sm" style="border-left: 6px solid ${p.c}">
-                        <div class="altitude-meter"><div class="altitude-fill" style="height: ${Math.max(0, h)/90*100}%; background-color: ${p.c}"></div></div>
-                        <div class="text-left leading-tight">
+                    const az = Math.round(pos.azimuth);
+                    return `<div class="card p-3 flex items-center justify-between gap-2 shadow-sm" style="border-left: 6px solid ${p.c}">
+                        <div class="text-left leading-tight min-w-0">
                             <span class="text-sm uppercase font-black" style="color: ${p.c}">${p.n} ${p.e}</span>
-                            <p class="text-sm font-bold text-slate-700">${getCompass(pos.azimuth)} (${Math.round(pos.azimuth)}°)</p>
-                            <p class="text-sm text-slate-500 font-medium">Höhe: <span style="color: ${p.c}" class="font-bold">${h}°</span></p>
+                            <p class="text-sm font-bold text-slate-700 whitespace-nowrap">${getCompass(az)} (${az}°)</p>
+                            <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span style="color: ${p.c}" class="font-bold">${h}°</span></p>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            ${getCompassSvg(az, h >= 0, p.c, '#94a3b8')}
+                            ${getBodyArcSvg(h, p.c, '#94a3b8')}
                         </div>
                     </div>`;
                 }).join('');
