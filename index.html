@@ -102,7 +102,7 @@
                             <line id="sun-compass-line" x1="44" y1="44" x2="44" y2="24" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" />
                             <circle id="sun-compass-dot" cx="44" cy="24" r="4" fill="#f59e0b" />
                         </svg>
-                        <svg id="sun-arc" viewBox="0 0 140 86" class="w-24 h-20 flex-shrink-0" aria-hidden="true">
+                        <svg id="sun-arc" viewBox="0 0 140 86" class="w-16 h-20 flex-shrink-0" aria-hidden="true">
                             <line x1="10" y1="64" x2="130" y2="64" stroke="#94a3b8" stroke-width="2" />
                             <line x1="70" y1="8" x2="70" y2="14" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
                             <path d="M 16 64 A 54 54 0 0 1 124 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
@@ -180,7 +180,7 @@
                             <line id="moon-compass-line" x1="44" y1="44" x2="44" y2="24" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
                             <circle id="moon-compass-dot" cx="44" cy="24" r="4" fill="#64748b" />
                         </svg>
-                        <svg id="moon-arc" viewBox="0 0 140 86" class="w-24 h-20 flex-shrink-0" aria-hidden="true">
+                        <svg id="moon-arc" viewBox="0 0 140 86" class="w-16 h-20 flex-shrink-0" aria-hidden="true">
                             <line x1="10" y1="64" x2="130" y2="64" stroke="#94a3b8" stroke-width="2" />
                             <line x1="70" y1="8" x2="70" y2="14" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
                             <path d="M 16 64 A 54 54 0 0 1 124 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
@@ -652,7 +652,7 @@
             const lineMarkup = coords.showLine
                 ? `<line x1="70" y1="64" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.fill}" stroke-width="2" stroke-linecap="round" opacity="${coords.opacity}" />`
                 : '';
-            return `<svg viewBox="0 0 140 86" class="w-24 h-20 flex-shrink-0" aria-hidden="true">
+            return `<svg viewBox="0 0 140 86" class="w-16 h-20 flex-shrink-0" aria-hidden="true">
                 <line x1="10" y1="64" x2="130" y2="64" stroke="#94a3b8" stroke-width="2" />
                 <line x1="70" y1="8" x2="70" y2="14" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
                 <path d="M 16 64 A 54 54 0 0 1 124 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
