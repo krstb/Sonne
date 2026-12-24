@@ -430,6 +430,10 @@ function update() {
                 }
             }
 
+            if (fraction >= 0.97) {
+                return { emoji: '🌕', name: 'Vollmond' };
+            }
+
             let prevEventType = 'new';
             let prevEventMs = -Infinity;
             for (let n = k0; n < k0 + 6; n++) {
