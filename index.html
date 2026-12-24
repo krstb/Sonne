@@ -82,27 +82,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="card p-4 flex items-center justify-between gap-2 shadow-md">
-                    <div class="text-left min-w-0">
-                        <span class="text-sm text-amber-600 uppercase font-black">Sonnenstand</span>
+                <div class="card p-4 flex items-center justify-between gap-4 shadow-md">
+                    <div class="text-left flex-1 min-w-0 pr-2">
+                        <span class="text-xs text-amber-600 uppercase font-black block truncate">Sonnenstand</span>
                         <p class="text-sm font-bold text-slate-700 whitespace-nowrap" id="sun-azimuth">--</p>
                         <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span id="sun-altitude" class="text-amber-600 font-bold">--</span></p>
                     </div>
-                    <div class="flex items-center gap-1.5 flex-shrink-0">
-                        <svg id="sun-compass" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <svg id="sun-compass" viewBox="0 0 88 88" class="w-16 h-16 flex-shrink-0" aria-hidden="true">
                             <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
                             <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
                             <line x1="44" y1="68" x2="44" y2="72" stroke="#94a3b8" stroke-width="1.5" />
                             <line x1="16" y1="44" x2="20" y2="44" stroke="#94a3b8" stroke-width="1.5" />
                             <line x1="68" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="1.5" />
                             <text x="44" y="11.5" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">N</text>
-                            <text x="79.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">O</text>
+                            <text x="79.5" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">O</text>
                             <text x="44" y="84.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">S</text>
-                            <text x="8.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">W</text>
+                            <text x="8.5" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">W</text>
                             <line id="sun-compass-line" x1="44" y1="44" x2="44" y2="24" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" />
                             <circle id="sun-compass-dot" cx="44" cy="24" r="4" fill="#f59e0b" />
                         </svg>
-                        <svg id="sun-arc" viewBox="0 0 140 86" class="w-28 h-20 flex-shrink-0" aria-hidden="true">
+                        <svg id="sun-arc" viewBox="0 0 140 86" class="w-24 h-20 flex-shrink-0" aria-hidden="true">
                             <line x1="10" y1="64" x2="130" y2="64" stroke="#94a3b8" stroke-width="2" />
                             <line x1="70" y1="8" x2="70" y2="14" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
                             <path d="M 16 64 A 54 54 0 0 1 124 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
@@ -126,27 +126,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="card p-4 flex items-center justify-between gap-2 shadow-md">
-                    <div class="text-left min-w-0">
-                        <span class="text-sm text-slate-500 uppercase font-black">Mondstand</span>
+                <div class="card p-4 flex items-center justify-between gap-4 shadow-md">
+                    <div class="text-left flex-1 min-w-0 pr-2">
+                        <span class="text-xs text-slate-500 uppercase font-black block truncate">Mondstand</span>
                         <p class="text-sm font-bold text-slate-700 whitespace-nowrap" id="moon-azimuth">--</p>
                         <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span id="moon-altitude" class="text-slate-700 font-bold">--</span></p>
                     </div>
-                    <div class="flex items-center gap-1.5 flex-shrink-0">
-                        <svg id="moon-compass" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <svg id="moon-compass" viewBox="0 0 88 88" class="w-16 h-16 flex-shrink-0" aria-hidden="true">
                             <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
                             <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
                             <line x1="44" y1="68" x2="44" y2="72" stroke="#94a3b8" stroke-width="1.5" />
                             <line x1="16" y1="44" x2="20" y2="44" stroke="#94a3b8" stroke-width="1.5" />
                             <line x1="68" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="1.5" />
                             <text x="44" y="11.5" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">N</text>
-                            <text x="79.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">O</text>
+                            <text x="79.5" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">O</text>
                             <text x="44" y="84.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">S</text>
-                            <text x="8.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">W</text>
+                            <text x="8.5" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">W</text>
                             <line id="moon-compass-line" x1="44" y1="44" x2="44" y2="24" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
                             <circle id="moon-compass-dot" cx="44" cy="24" r="4" fill="#64748b" />
                         </svg>
-                        <svg id="moon-arc" viewBox="0 0 140 86" class="w-28 h-20 flex-shrink-0" aria-hidden="true">
+                        <svg id="moon-arc" viewBox="0 0 140 86" class="w-24 h-20 flex-shrink-0" aria-hidden="true">
                             <line x1="10" y1="64" x2="130" y2="64" stroke="#94a3b8" stroke-width="2" />
                             <line x1="70" y1="8" x2="70" y2="14" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
                             <path d="M 16 64 A 54 54 0 0 1 124 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
@@ -267,16 +267,16 @@ function update() {
 
         function getCompassSvg(azimuthDeg, isAboveHorizon, activeColor, inactiveColor) {
             const coords = computeCompassCoords(azimuthDeg, isAboveHorizon, activeColor, inactiveColor);
-            return `<svg viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
+            return `<svg viewBox="0 0 88 88" class="w-16 h-16 flex-shrink-0" aria-hidden="true">
                 <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
                 <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
                 <line x1="44" y1="68" x2="44" y2="72" stroke="#94a3b8" stroke-width="1.5" />
                 <line x1="16" y1="44" x2="20" y2="44" stroke="#94a3b8" stroke-width="1.5" />
                 <line x1="68" y1="44" x2="72" y2="44" stroke="#94a3b8" stroke-width="1.5" />
                 <text x="44" y="11.5" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">N</text>
-                <text x="79.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">O</text>
+                <text x="79.5" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">O</text>
                 <text x="44" y="84.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">S</text>
-                <text x="8.5" y="47.5" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">W</text>
+                <text x="8.5" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">W</text>
                 <line x1="44" y1="44" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.color}" stroke-width="2.2" stroke-linecap="round" opacity="${coords.opacity}" />
                 <circle cx="${coords.cx}" cy="${coords.cy}" r="4" fill="${coords.color}" opacity="${coords.opacity}" />
             </svg>`;
@@ -497,7 +497,7 @@ function update() {
             const lineMarkup = coords.showLine
                 ? `<line x1="70" y1="64" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.fill}" stroke-width="2" stroke-linecap="round" opacity="${coords.opacity}" />`
                 : '';
-            return `<svg viewBox="0 0 140 86" class="w-28 h-20 flex-shrink-0" aria-hidden="true">
+            return `<svg viewBox="0 0 140 86" class="w-24 h-20 flex-shrink-0" aria-hidden="true">
                 <line x1="10" y1="64" x2="130" y2="64" stroke="#94a3b8" stroke-width="2" />
                 <line x1="70" y1="8" x2="70" y2="14" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
                 <path d="M 16 64 A 54 54 0 0 1 124 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
@@ -597,13 +597,13 @@ function update() {
                     const pos = getPlanetRealPos(p.id, targetDate);
                     const h = Math.round(pos.altitude);
                     const az = Math.round(pos.azimuth);
-                    return `<div class="card p-3 flex items-center justify-between gap-2 shadow-sm" style="border-left: 6px solid ${p.c}">
-                        <div class="text-left leading-tight min-w-0">
-                            <span class="text-sm uppercase font-black" style="color: ${p.c}">${p.n} ${p.e}</span>
+                    return `<div class="card p-3 flex items-center justify-between gap-4 shadow-sm" style="border-left: 6px solid ${p.c}">
+                        <div class="text-left leading-tight flex-1 min-w-0 pr-2">
+                            <span class="text-sm uppercase font-black block truncate" style="color: ${p.c}">${p.n} ${p.e}</span>
                             <p class="text-sm font-bold text-slate-700 whitespace-nowrap">${getCompass(az)} (${az}°)</p>
                             <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span style="color: ${p.c}" class="font-bold">${h}°</span></p>
                         </div>
-                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <div class="flex items-center gap-2 flex-shrink-0">
                             ${getCompassSvg(az, h >= 0, p.c, '#94a3b8')}
                             ${getBodyArcSvg(h, p.c, '#94a3b8')}
                         </div>
