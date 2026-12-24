@@ -89,7 +89,7 @@
                         <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span id="sun-altitude" class="text-amber-600 font-bold">--</span></p>
                     </div>
                     <div class="flex items-center gap-3 flex-shrink-0">
-                        <svg id="sun-compass" viewBox="0 0 88 88" class="w-16 h-16 flex-shrink-0" aria-hidden="true">
+                        <svg id="sun-compass" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
                             <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
                             <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
                             <line x1="44" y1="68" x2="44" y2="72" stroke="#94a3b8" stroke-width="1.5" />
@@ -133,7 +133,7 @@
                         <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span id="moon-altitude" class="text-slate-700 font-bold">--</span></p>
                     </div>
                     <div class="flex items-center gap-3 flex-shrink-0">
-                        <svg id="moon-compass" viewBox="0 0 88 88" class="w-16 h-16 flex-shrink-0" aria-hidden="true">
+                        <svg id="moon-compass" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
                             <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
                             <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
                             <line x1="44" y1="68" x2="44" y2="72" stroke="#94a3b8" stroke-width="1.5" />
@@ -267,7 +267,7 @@ function update() {
 
         function getCompassSvg(azimuthDeg, isAboveHorizon, activeColor, inactiveColor) {
             const coords = computeCompassCoords(azimuthDeg, isAboveHorizon, activeColor, inactiveColor);
-            return `<svg viewBox="0 0 88 88" class="w-16 h-16 flex-shrink-0" aria-hidden="true">
+            return `<svg viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
                 <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
                 <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
                 <line x1="44" y1="68" x2="44" y2="72" stroke="#94a3b8" stroke-width="1.5" />
@@ -603,7 +603,7 @@ function update() {
                             <p class="text-sm font-bold text-slate-700 whitespace-nowrap">${getCompass(az)} (${az}°)</p>
                             <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span style="color: ${p.c}" class="font-bold">${h}°</span></p>
                         </div>
-                        <div class="flex items-center gap-2 flex-shrink-0">
+                        <div class="flex items-center gap-3 flex-shrink-0">
                             ${getCompassSvg(az, h >= 0, p.c, '#94a3b8')}
                             ${getBodyArcSvg(h, p.c, '#94a3b8')}
                         </div>
