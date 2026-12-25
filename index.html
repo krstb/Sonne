@@ -758,10 +758,22 @@
 
             if(currentView === 'planet') {
                 const ps = [
-                    {id:'venus', n:'Venus', e:'♀\uFE0E', c:'#0891b2'}, 
-                    {id:'mars', n:'Mars', e:'♂\uFE0E', c:'#dc2626'}, 
-                    {id:'jupiter', n:'Jupiter', e:'♃', c:'#7c3aed'},
-                    {id:'saturn', n:'Saturn', e:'♄', c:'#b45309'}
+                    {
+                        id:'venus', n:'Venus', c:'#0891b2',
+                        svg:'<svg viewBox="0 0 24 24" class="inline-block w-4 h-4 -mt-0.5 align-middle" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4.5"/><path d="M12 13v8M9 17.5h6"/></svg>'
+                    }, 
+                    {
+                        id:'mars', n:'Mars', c:'#dc2626',
+                        svg:'<svg viewBox="0 0 24 24" class="inline-block w-4 h-4 -mt-0.5 align-middle" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="14.5" r="4.5"/><path d="M12.7 11.3L19 5M14 5h5v5"/></svg>'
+                    }, 
+                    {
+                        id:'jupiter', n:'Jupiter', c:'#7c3aed',
+                        svg:'<svg viewBox="0 0 24 24" class="inline-block w-4 h-4 -mt-0.5 align-middle" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8c0-2.5 2-4 4-4s3.5 1.5 3.5 4c0 3.5-4.5 7-7.5 8h13M16 11v9"/></svg>'
+                    },
+                    {
+                        id:'saturn', n:'Saturn', c:'#b45309',
+                        svg:'<svg viewBox="0 0 24 24" class="inline-block w-4 h-4 -mt-0.5 align-middle" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v14M6 7h6M9 11c2.5-2.5 6-2 6 1.5 0 2.5-1.5 4.5-1.5 6 0 1 .7 1.5 1.8 1.5 1.2 0 2.2-.8 2.7-1.8"/></svg>'
+                    }
                 ];
                 document.getElementById('planet-view').innerHTML = ps.map(p => {
                     const pos = getPlanetRealPos(p.id, targetDate);
@@ -769,7 +781,7 @@
                     const az = Math.round(pos.azimuth);
                     return `<div class="card p-3 flex items-center justify-between gap-4 shadow-sm" style="border-left: 6px solid ${p.c}">
                         <div class="text-left leading-tight flex-1 min-w-0 pr-2">
-                            <span class="text-sm uppercase font-black block truncate" style="color: ${p.c}">${p.n} ${p.e}</span>
+                            <span class="text-sm uppercase font-black flex items-center gap-1.5 truncate" style="color: ${p.c}">${p.n} ${p.svg}</span>
                             <p class="text-sm font-bold text-slate-700 whitespace-nowrap">${getCompass(az)} (${az}°)</p>
                             <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span style="color: ${p.c}" class="font-bold">${h}°</span></p>
                         </div>
