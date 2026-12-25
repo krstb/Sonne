@@ -82,13 +82,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="card p-4 flex items-center justify-between gap-4 shadow-md">
-                    <div class="text-left flex-1 min-w-0 pr-3">
+                <div class="card p-4 flex items-center justify-between gap-2 shadow-md">
+                    <div class="text-left flex-1 min-w-0 pr-1">
                         <span class="text-xs text-amber-600 uppercase font-black block truncate">Stand</span>
                         <p class="text-sm font-bold text-slate-700 whitespace-nowrap" id="sun-azimuth">--</p>
                         <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span id="sun-altitude" class="text-amber-600 font-bold">--</span></p>
                     </div>
-                    <div class="flex items-center gap-3 flex-shrink-0">
+                    <div class="flex items-center gap-5 flex-shrink-0">
                         <svg id="sun-compass" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
                             <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
                             <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
@@ -160,13 +160,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="card p-4 flex items-center justify-between gap-4 shadow-md">
-                    <div class="text-left flex-1 min-w-0 pr-2">
+                <div class="card p-4 flex items-center justify-between gap-2 shadow-md">
+                    <div class="text-left flex-1 min-w-0 pr-1">
                         <span class="text-xs text-slate-500 uppercase font-black block truncate">Stand</span>
                         <p class="text-sm font-bold text-slate-700 whitespace-nowrap" id="moon-azimuth">--</p>
                         <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span id="moon-altitude" class="text-slate-700 font-bold">--</span></p>
                     </div>
-                    <div class="flex items-center gap-3 flex-shrink-0">
+                    <div class="flex items-center gap-5 flex-shrink-0">
                         <svg id="moon-compass" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
                             <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
                             <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
@@ -779,13 +779,13 @@
                     const pos = getPlanetRealPos(p.id, targetDate);
                     const h = Math.round(pos.altitude);
                     const az = Math.round(pos.azimuth);
-                    return `<div class="card p-3 flex items-center justify-between gap-4 shadow-sm" style="border-left: 6px solid ${p.c}">
-                        <div class="text-left leading-tight flex-1 min-w-0 pr-2">
+                    return `<div class="card p-3 flex items-center justify-between gap-2 shadow-sm" style="border-left: 6px solid ${p.c}">
+                        <div class="text-left leading-tight flex-1 min-w-0 pr-1">
                             <span class="text-sm uppercase font-black flex items-center gap-1.5 truncate" style="color: ${p.c}">${p.n} ${p.svg}</span>
                             <p class="text-sm font-bold text-slate-700 whitespace-nowrap">${getCompass(az)} (${az}°)</p>
                             <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span style="color: ${p.c}" class="font-bold">${h}°</span></p>
                         </div>
-                        <div class="flex items-center gap-3 flex-shrink-0">
+                        <div class="flex items-center gap-5 flex-shrink-0">
                             ${getCompassSvg(az, h >= 0, p.c, '#94a3b8')}
                             ${getBodyArcSvg(h, p.c, '#94a3b8')}
                         </div>
