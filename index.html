@@ -105,11 +105,11 @@
                     </div>
                     <div class="flex items-center justify-end">
                         <svg id="sun-arc" viewBox="0 0 96 96" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
-                            <line x1="8" y1="64" x2="88" y2="64" stroke="#94a3b8" stroke-width="2" />
-                            <line x1="48" y1="22" x2="48" y2="28" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
-                            <path d="M 12 64 A 36 36 0 0 1 84 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
-                            <line id="sun-arc-line" x1="48" y1="64" x2="48" y2="28" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
-                            <circle id="sun-arc-dot" cx="48" cy="28" r="6" fill="#f59e0b" />
+                            <line x1="8" y1="48" x2="88" y2="48" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="48" y1="12" x2="48" y2="18" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+                            <circle cx="48" cy="48" r="36" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+                            <line id="sun-arc-line" x1="48" y1="48" x2="48" y2="12" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <circle id="sun-arc-dot" cx="48" cy="12" r="4" fill="#f59e0b" />
                         </svg>
                     </div>
                 </div>
@@ -185,11 +185,11 @@
                     </div>
                     <div class="flex items-center justify-end">
                         <svg id="moon-arc" viewBox="0 0 96 96" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
-                            <line x1="8" y1="64" x2="88" y2="64" stroke="#94a3b8" stroke-width="2" />
-                            <line x1="48" y1="22" x2="48" y2="28" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
-                            <path d="M 12 64 A 36 36 0 0 1 84 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
-                            <line id="moon-arc-line" x1="48" y1="64" x2="48" y2="28" stroke="#475569" stroke-width="2" stroke-linecap="round" />
-                            <circle id="moon-arc-dot" cx="48" cy="28" r="6" fill="#64748b" />
+                            <line x1="8" y1="48" x2="88" y2="48" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="48" y1="12" x2="48" y2="18" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+                            <circle cx="48" cy="48" r="36" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+                            <line id="moon-arc-line" x1="48" y1="48" x2="48" y2="12" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+                            <circle id="moon-arc-dot" cx="48" cy="12" r="4" fill="#64748b" />
                         </svg>
                     </div>
                 </div>
@@ -276,7 +276,7 @@
         function computeCompassCoords(azimuthDeg, isAboveHorizon, activeColor, inactiveColor) {
             const cxCenter = 44;
             const cyCenter = 44;
-            const radius = 20;
+            const radius = 24;
             const rad = ((azimuthDeg % 360) + 360) % 360 * Math.PI / 180;
             const cx = cxCenter + radius * Math.sin(rad);
             const cy = cyCenter - radius * Math.cos(rad);
@@ -615,19 +615,17 @@
 
         function computeArcDotCoords(altitudeDeg, activeColor, inactiveColor) {
             const cxCenter = 48;
-            const cyHorizon = 64;
+            const cyHorizon = 48;
             const radius = 36;
-            const clampedAlt = Math.max(-25, Math.min(90, altitudeDeg));
+            const clampedAlt = Math.max(-90, Math.min(90, altitudeDeg));
+            const rad = clampedAlt * Math.PI / 180;
+            const cx = cxCenter - radius * Math.cos(rad);
+            const cy = cyHorizon - radius * Math.sin(rad);
 
             if (clampedAlt >= 0) {
-                const rad = clampedAlt * Math.PI / 180;
-                const cx = cxCenter - radius * Math.cos(rad);
-                const cy = cyHorizon - radius * Math.sin(rad);
                 return { cx: cx.toFixed(1), cy: cy.toFixed(1), fill: activeColor, opacity: '1', showLine: true };
             } else {
-                const depthRatio = Math.min(1, Math.abs(clampedAlt) / 25);
-                const cy = cyHorizon + 6 + depthRatio * 10;
-                return { cx: cxCenter.toFixed(1), cy: cy.toFixed(1), fill: inactiveColor, opacity: '0.65', showLine: false };
+                return { cx: cx.toFixed(1), cy: cy.toFixed(1), fill: inactiveColor, opacity: '0.65', showLine: true };
             }
         }
 
@@ -643,7 +641,7 @@
             }
             if (line) {
                 line.setAttribute('x1', '48');
-                line.setAttribute('y1', '64');
+                line.setAttribute('y1', '48');
                 line.setAttribute('x2', coords.cx);
                 line.setAttribute('y2', coords.cy);
                 line.setAttribute('stroke', coords.fill);
@@ -654,14 +652,14 @@
         function getBodyArcSvg(altitudeDeg, activeColor, inactiveColor) {
             const coords = computeArcDotCoords(altitudeDeg, activeColor, inactiveColor);
             const lineMarkup = coords.showLine
-                ? `<line x1="48" y1="64" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.fill}" stroke-width="2" stroke-linecap="round" opacity="${coords.opacity}" />`
+                ? `<line x1="48" y1="48" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.fill}" stroke-width="2" stroke-linecap="round" opacity="${coords.opacity}" />`
                 : '';
             return `<svg viewBox="0 0 96 96" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
-                <line x1="8" y1="64" x2="88" y2="64" stroke="#94a3b8" stroke-width="2" />
-                <line x1="48" y1="22" x2="48" y2="28" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
-                <path d="M 12 64 A 36 36 0 0 1 84 64" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+                <line x1="8" y1="48" x2="88" y2="48" stroke="#94a3b8" stroke-width="2" />
+                <line x1="48" y1="12" x2="48" y2="18" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+                <circle cx="48" cy="48" r="36" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
                 ${lineMarkup}
-                <circle cx="${coords.cx}" cy="${coords.cy}" r="6" fill="${coords.fill}" opacity="${coords.opacity}" />
+                <circle cx="${coords.cx}" cy="${coords.cy}" r="4" fill="${coords.fill}" opacity="${coords.opacity}" />
             </svg>`;
         }
 
