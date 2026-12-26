@@ -99,6 +99,8 @@
                             <text x="79" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">O</text>
                             <text x="44" y="79" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">S</text>
                             <text x="9" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">W</text>
+                            <path id="sun-compass-dir-arc" d="" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+                            <polygon id="sun-compass-dir-head" points="" fill="#f59e0b" />
                             <line id="sun-compass-line" x1="44" y1="44" x2="44" y2="24" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" />
                             <circle id="sun-compass-dot" cx="44" cy="24" r="4" fill="#f59e0b" />
                         </svg>
@@ -113,6 +115,8 @@
                             <text x="6" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#334155">0°</text>
                             <text x="15" y="72" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-45°</text>
                             <text x="44" y="81" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-90°</text>
+                            <path id="sun-arc-dir-arc" d="" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+                            <polygon id="sun-arc-dir-head" points="" fill="#f59e0b" />
                             <line id="sun-arc-line" x1="44" y1="44" x2="44" y2="20" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
                             <circle id="sun-arc-dot" cx="44" cy="20" r="4" fill="#f59e0b" />
                         </svg>
@@ -184,6 +188,8 @@
                             <text x="79" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">O</text>
                             <text x="44" y="79" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">S</text>
                             <text x="9" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">W</text>
+                            <path id="moon-compass-dir-arc" d="" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+                            <polygon id="moon-compass-dir-head" points="" fill="#475569" />
                             <line id="moon-compass-line" x1="44" y1="44" x2="44" y2="24" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
                             <circle id="moon-compass-dot" cx="44" cy="24" r="4" fill="#64748b" />
                         </svg>
@@ -198,6 +204,8 @@
                             <text x="6" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#334155">0°</text>
                             <text x="15" y="72" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-45°</text>
                             <text x="44" y="81" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-90°</text>
+                            <path id="moon-arc-dir-arc" d="" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+                            <polygon id="moon-arc-dir-head" points="" fill="#475569" />
                             <line id="moon-arc-line" x1="44" y1="44" x2="44" y2="20" stroke="#475569" stroke-width="2" stroke-linecap="round" />
                             <circle id="moon-arc-dot" cx="44" cy="20" r="4" fill="#64748b" />
                         </svg>
@@ -283,6 +291,18 @@
             return s[(Math.floor((deg / 22.5) + 0.5) % 16)];
         }
 
+        function getAltitudeTrend(altNow, altNext) {
+            if (altNext > altNow) return '↑';
+            if (altNext < altNow) return '↓';
+            return '→';
+        }
+
+        function getAzimuthTrend(deltaAzDeg) {
+            if (deltaAzDeg > 0.0001) return '↻';
+            if (deltaAzDeg < -0.0001) return '↺';
+            return '';
+        }
+
         function computeCompassCoords(azimuthDeg, isAboveHorizon, activeColor, inactiveColor) {
             const cxCenter = 44;
             const cyCenter = 44;
@@ -295,9 +315,58 @@
             return { cx: cx.toFixed(1), cy: cy.toFixed(1), color, opacity };
         }
 
-        function updateCompassSvg(dotId, lineId, azimuthDeg, isAboveHorizon, activeColor, inactiveColor) {
+        function computeCompassDirectionMarkup(azimuthDeg, deltaAzDeg, color, opacity) {
+            if (Math.abs(deltaAzDeg) < 0.0001) {
+                return { arcPath: '', headPoints: '' };
+            }
+            const dir = deltaAzDeg >= 0 ? 1 : -1;
+            const cxCenter = 44;
+            const cyCenter = 44;
+            const arcRadius = 18.5;
+            const gapFromRadiusDeg = 14 * dir; // Abstand von der Radiuslinie auf beiden Seiten
+            const spanDeg = 26 * dir;
+            const baseDeg = ((azimuthDeg % 360) + 360) % 360;
+            const startDeg = baseDeg + gapFromRadiusDeg;
+            const endDeg = startDeg + spanDeg;
+
+            const toXY = (deg, r) => {
+                const rad = deg * Math.PI / 180;
+                return {
+                    x: cxCenter + r * Math.sin(rad),
+                    y: cyCenter - r * Math.cos(rad)
+                };
+            };
+
+            const startPt = toXY(startDeg, arcRadius);
+            const endPt = toXY(endDeg, arcRadius);
+            const sweepFlag = dir > 0 ? 1 : 0;
+            const arcPath = `M ${startPt.x.toFixed(1)} ${startPt.y.toFixed(1)} A ${arcRadius} ${arcRadius} 0 0 ${sweepFlag} ${endPt.x.toFixed(1)} ${endPt.y.toFixed(1)}`;
+
+            // Tangentiale Richtung am Bogenende für die Pfeilspitze
+            const endRad = endDeg * Math.PI / 180;
+            const tx = Math.cos(endRad) * dir;
+            const ty = Math.sin(endRad) * dir;
+            const nx = -ty;
+            const ny = tx;
+
+            const tipX = endPt.x + tx * 4.6;
+            const tipY = endPt.y + ty * 4.6;
+            const baseX = endPt.x - tx * 1.4;
+            const baseY = endPt.y - ty * 1.4;
+            const leftX = baseX + nx * 2.8;
+            const leftY = baseY + ny * 2.8;
+            const rightX = baseX - nx * 2.8;
+            const rightY = baseY - ny * 2.8;
+
+            const headPoints = `${tipX.toFixed(1)},${tipY.toFixed(1)} ${leftX.toFixed(1)},${leftY.toFixed(1)} ${rightX.toFixed(1)},${rightY.toFixed(1)}`;
+            return { arcPath, headPoints, color, opacity };
+        }
+
+        function updateCompassSvg(dotId, lineId, azimuthDeg, deltaAzDeg, isAboveHorizon, activeColor, inactiveColor, arcId, headId) {
             const dot = document.getElementById(dotId);
             const line = document.getElementById(lineId);
+            const arc = arcId ? document.getElementById(arcId) : null;
+            const head = headId ? document.getElementById(headId) : null;
             const coords = computeCompassCoords(azimuthDeg, isAboveHorizon, activeColor, inactiveColor);
             if (dot) {
                 dot.setAttribute('cx', coords.cx);
@@ -313,10 +382,24 @@
                 line.setAttribute('stroke', coords.color);
                 line.setAttribute('opacity', coords.opacity);
             }
+            if (arc && head) {
+                const dirMarkup = computeCompassDirectionMarkup(azimuthDeg, deltaAzDeg, coords.color, coords.opacity);
+                arc.setAttribute('d', dirMarkup.arcPath);
+                arc.setAttribute('stroke', coords.color);
+                arc.setAttribute('opacity', coords.opacity);
+                head.setAttribute('points', dirMarkup.headPoints);
+                head.setAttribute('fill', coords.color);
+                head.setAttribute('opacity', coords.opacity);
+            }
         }
 
-        function getCompassSvg(azimuthDeg, isAboveHorizon, activeColor, inactiveColor) {
+        function getCompassSvg(azimuthDeg, deltaAzDeg, isAboveHorizon, activeColor, inactiveColor) {
             const coords = computeCompassCoords(azimuthDeg, isAboveHorizon, activeColor, inactiveColor);
+            const dirMarkup = computeCompassDirectionMarkup(azimuthDeg, deltaAzDeg, coords.color, coords.opacity);
+            const dirSvg = dirMarkup.arcPath
+                ? `<path d="${dirMarkup.arcPath}" fill="none" stroke="${coords.color}" stroke-width="1.8" stroke-linecap="round" opacity="${coords.opacity}" />
+                   <polygon points="${dirMarkup.headPoints}" fill="${coords.color}" opacity="${coords.opacity}" />`
+                : '';
             return `<svg viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
                 <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" />
                 <line x1="44" y1="16" x2="44" y2="20" stroke="#94a3b8" stroke-width="1.5" />
@@ -327,6 +410,7 @@
                 <text x="79" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">O</text>
                 <text x="44" y="79" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">S</text>
                 <text x="9" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">W</text>
+                ${dirSvg}
                 <line x1="44" y1="44" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.color}" stroke-width="2.2" stroke-linecap="round" opacity="${coords.opacity}" />
                 <circle cx="${coords.cx}" cy="${coords.cy}" r="4" fill="${coords.color}" opacity="${coords.opacity}" />
             </svg>`;
@@ -639,9 +723,59 @@
             }
         }
 
-        function updateBodyArc(dotId, lineId, altitudeDeg, activeColor, inactiveColor) {
+        function computeArcDirectionMarkup(altitudeDeg, deltaAltDeg, color, opacity) {
+            if (Math.abs(deltaAltDeg) < 0.0001) {
+                return { arcPath: '', headPoints: '' };
+            }
+            const dir = deltaAltDeg >= 0 ? 1 : -1;
+            const cxCenter = 44;
+            const cyHorizon = 44;
+            const arcRadius = 18.5;
+            const clampedAlt = Math.max(-90, Math.min(90, altitudeDeg));
+            const gapFromRadiusDeg = 14 * dir; // Abstand von der Radiuslinie auf beiden Seiten
+            const spanDeg = 24 * dir;
+            const startDeg = clampedAlt + gapFromRadiusDeg;
+            const endDeg = startDeg + spanDeg;
+
+            const toXY = (deg, r) => {
+                const rad = deg * Math.PI / 180;
+                return {
+                    x: cxCenter - r * Math.cos(rad),
+                    y: cyHorizon - r * Math.sin(rad)
+                };
+            };
+
+            const startPt = toXY(startDeg, arcRadius);
+            const endPt = toXY(endDeg, arcRadius);
+            // In SVG-Koordinaten (y nach unten) entspricht steigender Höhe (alt+) einer Drehung gegen den Uhrzeigersinn (sweep = 0)
+            const sweepFlag = dir > 0 ? 0 : 1;
+            const arcPath = `M ${startPt.x.toFixed(1)} ${startPt.y.toFixed(1)} A ${arcRadius} ${arcRadius} 0 0 ${sweepFlag} ${endPt.x.toFixed(1)} ${endPt.y.toFixed(1)}`;
+
+            // Tangentiale Richtung am Bogenende für die Pfeilspitze
+            const endRad = endDeg * Math.PI / 180;
+            const tx = Math.sin(endRad) * dir;
+            const ty = -Math.cos(endRad) * dir;
+            const nx = -ty;
+            const ny = tx;
+
+            const tipX = endPt.x + tx * 4.6;
+            const tipY = endPt.y + ty * 4.6;
+            const baseX = endPt.x - tx * 1.4;
+            const baseY = endPt.y - ty * 1.4;
+            const leftX = baseX + nx * 2.8;
+            const leftY = baseY + ny * 2.8;
+            const rightX = baseX - nx * 2.8;
+            const rightY = baseY - ny * 2.8;
+
+            const headPoints = `${tipX.toFixed(1)},${tipY.toFixed(1)} ${leftX.toFixed(1)},${leftY.toFixed(1)} ${rightX.toFixed(1)},${rightY.toFixed(1)}`;
+            return { arcPath, headPoints, color, opacity };
+        }
+
+        function updateBodyArc(dotId, lineId, altitudeDeg, deltaAltDeg, activeColor, inactiveColor, arcId, headId) {
             const dot = document.getElementById(dotId);
             const line = document.getElementById(lineId);
+            const arc = arcId ? document.getElementById(arcId) : null;
+            const head = headId ? document.getElementById(headId) : null;
             const coords = computeArcDotCoords(altitudeDeg, activeColor, inactiveColor);
             if (dot) {
                 dot.setAttribute('cx', coords.cx);
@@ -657,10 +791,24 @@
                 line.setAttribute('stroke', coords.fill);
                 line.setAttribute('opacity', coords.showLine ? coords.opacity : '0');
             }
+            if (arc && head) {
+                const dirMarkup = computeArcDirectionMarkup(altitudeDeg, deltaAltDeg, coords.fill, coords.opacity);
+                arc.setAttribute('d', dirMarkup.arcPath);
+                arc.setAttribute('stroke', coords.fill);
+                arc.setAttribute('opacity', coords.opacity);
+                head.setAttribute('points', dirMarkup.headPoints);
+                head.setAttribute('fill', coords.fill);
+                head.setAttribute('opacity', coords.opacity);
+            }
         }
 
-        function getBodyArcSvg(altitudeDeg, activeColor, inactiveColor) {
+        function getBodyArcSvg(altitudeDeg, deltaAltDeg, activeColor, inactiveColor) {
             const coords = computeArcDotCoords(altitudeDeg, activeColor, inactiveColor);
+            const dirMarkup = computeArcDirectionMarkup(altitudeDeg, deltaAltDeg, coords.fill, coords.opacity);
+            const dirSvg = dirMarkup.arcPath
+                ? `<path d="${dirMarkup.arcPath}" fill="none" stroke="${coords.fill}" stroke-width="1.8" stroke-linecap="round" opacity="${coords.opacity}" />
+                   <polygon points="${dirMarkup.headPoints}" fill="${coords.fill}" opacity="${coords.opacity}" />`
+                : '';
             const lineMarkup = coords.showLine
                 ? `<line x1="44" y1="44" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.fill}" stroke-width="2" stroke-linecap="round" opacity="${coords.opacity}" />`
                 : '';
@@ -673,17 +821,18 @@
                 <text x="6" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#334155">0°</text>
                 <text x="15" y="72" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-45°</text>
                 <text x="44" y="81" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-90°</text>
+                ${dirSvg}
                 ${lineMarkup}
                 <circle cx="${coords.cx}" cy="${coords.cy}" r="4" fill="${coords.fill}" opacity="${coords.opacity}" />
             </svg>`;
         }
 
-        function updateSunArc(altitudeDeg) {
-            updateBodyArc('sun-arc-dot', 'sun-arc-line', altitudeDeg, '#f59e0b', '#64748b');
+        function updateSunArc(altitudeDeg, deltaAltDeg) {
+            updateBodyArc('sun-arc-dot', 'sun-arc-line', altitudeDeg, deltaAltDeg, '#f59e0b', '#64748b', 'sun-arc-dir-arc', 'sun-arc-dir-head');
         }
 
-        function updateMoonArc(altitudeDeg) {
-            updateBodyArc('moon-arc-dot', 'moon-arc-line', altitudeDeg, '#475569', '#94a3b8');
+        function updateMoonArc(altitudeDeg, deltaAltDeg) {
+            updateBodyArc('moon-arc-dot', 'moon-arc-line', altitudeDeg, deltaAltDeg, '#475569', '#94a3b8', 'moon-arc-dir-arc', 'moon-arc-dir-head');
         }
 
         function getPlanetRealPos(id, date) {
@@ -727,12 +876,15 @@
             const dateVal = document.getElementById('date-picker').value;
             const timeVal = document.getElementById('time-picker').value;
             const targetDate = new Date(`${dateVal}T${timeVal}`);
+            const nextDate = new Date(targetDate.getTime() + 60 * 1000);
 
             const sT = SunCalc.getTimes(targetDate, LAT, LON);
             const mT = SunCalc.getMoonTimes(targetDate, LAT, LON);
             const mTransit = getMoonTransit(targetDate, LAT, LON);
             const sP = SunCalc.getPosition(targetDate, LAT, LON);
+            const sPNext = SunCalc.getPosition(nextDate, LAT, LON);
             const mP = SunCalc.getMoonPosition(targetDate, LAT, LON);
+            const mPNext = SunCalc.getMoonPosition(nextDate, LAT, LON);
             const mI = SunCalc.getMoonIllumination(targetDate);
 
             document.getElementById('sunrise-time').textContent = sT.sunrise.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
@@ -748,28 +900,40 @@
                 ? mT.set.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
                 : '--:--';
             
-            const sAlt = Math.round(sP.altitude * 180/Math.PI);
-            const sAz = Math.round(sP.azimuth * 180/Math.PI + 180);
+            const sAltRaw = sP.altitude * 180/Math.PI;
+            const sAltNextRaw = sPNext.altitude * 180/Math.PI;
+            const sDeltaAlt = sAltNextRaw - sAltRaw;
+            const sAlt = Math.round(sAltRaw);
+            const sAzRaw = sP.azimuth * 180/Math.PI + 180;
+            const sAzNextRaw = sPNext.azimuth * 180/Math.PI + 180;
+            const sDeltaAz = ((sAzNextRaw - sAzRaw + 540) % 360) - 180;
+            const sAz = Math.round(sAzRaw);
             document.getElementById('sun-altitude').textContent = sAlt + '°';
-            document.getElementById('sun-azimuth').textContent = getCompass(sAz) + ' (' + sAz + '°)';
-            updateSunArc(sAlt);
-            updateCompassSvg('sun-compass-dot', 'sun-compass-line', sAz, sAlt >= 0, '#f59e0b', '#64748b');
+            document.getElementById('sun-azimuth').textContent = `${getCompass(sAz)} ${sAz}°`;
+            updateSunArc(sAltRaw, sDeltaAlt);
+            updateCompassSvg('sun-compass-dot', 'sun-compass-line', sAzRaw, sDeltaAz, sAlt >= 0, '#f59e0b', '#64748b', 'sun-compass-dir-arc', 'sun-compass-dir-head');
 
             const refYear = isNaN(targetDate.getTime()) ? new Date().getFullYear() : targetDate.getFullYear();
             document.getElementById('summer-solstice').textContent = getSolsticeText(refYear, true);
             document.getElementById('winter-solstice').textContent = getSolsticeText(refYear, false);
 
-            const mAlt = Math.round(mP.altitude * 180/Math.PI);
-            const mAz = Math.round(mP.azimuth * 180/Math.PI + 180);
+            const mAltRaw = mP.altitude * 180/Math.PI;
+            const mAltNextRaw = mPNext.altitude * 180/Math.PI;
+            const mDeltaAlt = mAltNextRaw - mAltRaw;
+            const mAlt = Math.round(mAltRaw);
+            const mAzRaw = mP.azimuth * 180/Math.PI + 180;
+            const mAzNextRaw = mPNext.azimuth * 180/Math.PI + 180;
+            const mDeltaAz = ((mAzNextRaw - mAzRaw + 540) % 360) - 180;
+            const mAz = Math.round(mAzRaw);
             document.getElementById('moon-altitude').textContent = mAlt + '°';
-            document.getElementById('moon-azimuth').textContent = getCompass(mAz) + ' (' + mAz + '°)';
-            updateMoonArc(mAlt);
-            updateCompassSvg('moon-compass-dot', 'moon-compass-line', mAz, mAlt >= 0, '#475569', '#94a3b8');
+            document.getElementById('moon-azimuth').textContent = `${getCompass(mAz)} ${mAz}°`;
+            updateMoonArc(mAltRaw, mDeltaAlt);
+            updateCompassSvg('moon-compass-dot', 'moon-compass-line', mAzRaw, mDeltaAz, mAlt >= 0, '#475569', '#94a3b8', 'moon-compass-dir-arc', 'moon-compass-dir-head');
             
             const phaseInfo = getMoonPhaseDisplay(targetDate, mI.fraction);
             const illumPct = Math.round(mI.fraction * 100);
             document.getElementById('moon-phase-emoji').textContent = phaseInfo.emoji;
-            document.getElementById('moon-phase-text').textContent = `${phaseInfo.name} (${illumPct}% ${phaseInfo.trend})`;
+            document.getElementById('moon-phase-text').innerHTML = `${phaseInfo.name} ${illumPct}% <span class="inline-block text-xl leading-none font-black align-middle">${phaseInfo.trend}</span>`;
             document.getElementById('prev-full-moon').textContent = getPrevFullMoon(targetDate);
             document.getElementById('next-full-moon').textContent = getNextFullMoon(targetDate);
 
@@ -794,19 +958,22 @@
                 ];
                 document.getElementById('planet-view').innerHTML = ps.map(p => {
                     const pos = getPlanetRealPos(p.id, targetDate);
+                    const posNext = getPlanetRealPos(p.id, nextDate);
                     const h = Math.round(pos.altitude);
+                    const deltaAlt = posNext.altitude - pos.altitude;
                     const az = Math.round(pos.azimuth);
+                    const deltaAz = ((posNext.azimuth - pos.azimuth + 540) % 360) - 180;
                     return `<div class="card p-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 shadow-sm" style="border-left: 6px solid ${p.c}">
                         <div class="text-left leading-tight min-w-0 pr-1">
                             <span class="text-sm uppercase font-black flex items-center gap-1.5 truncate" style="color: ${p.c}">${p.n} ${p.svg}</span>
-                            <p class="text-sm font-bold text-slate-700 whitespace-nowrap">${getCompass(az)} (${az}°)</p>
+                            <p class="text-sm font-bold text-slate-700 whitespace-nowrap">${getCompass(az)} ${az}°</p>
                             <p class="text-sm text-slate-500 font-medium whitespace-nowrap">Höhe: <span style="color: ${p.c}" class="font-bold">${h}°</span></p>
                         </div>
                         <div class="flex items-center justify-center">
-                            ${getCompassSvg(az, h >= 0, p.c, '#94a3b8')}
+                            ${getCompassSvg(pos.azimuth, deltaAz, h >= 0, p.c, '#94a3b8')}
                         </div>
                         <div class="flex items-center justify-end">
-                            ${getBodyArcSvg(h, p.c, '#94a3b8')}
+                            ${getBodyArcSvg(pos.altitude, deltaAlt, p.c, '#94a3b8')}
                         </div>
                     </div>`;
                 }).join('');
