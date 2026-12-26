@@ -104,12 +104,17 @@
                         </svg>
                     </div>
                     <div class="flex items-center justify-end">
-                        <svg id="sun-arc" viewBox="0 0 96 96" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
-                            <line x1="8" y1="48" x2="88" y2="48" stroke="#94a3b8" stroke-width="2" />
-                            <line x1="48" y1="12" x2="48" y2="18" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
-                            <circle cx="48" cy="48" r="36" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
-                            <line id="sun-arc-line" x1="48" y1="48" x2="48" y2="12" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
-                            <circle id="sun-arc-dot" cx="48" cy="12" r="4" fill="#f59e0b" />
+                        <svg id="sun-arc" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
+                            <line x1="20" y1="44" x2="68" y2="44" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="44" y1="20" x2="44" y2="25" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+                            <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+                            <text x="44" y="9" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">90°</text>
+                            <text x="15" y="16" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">45°</text>
+                            <text x="6" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#334155">0°</text>
+                            <text x="15" y="72" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-45°</text>
+                            <text x="44" y="81" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-90°</text>
+                            <line id="sun-arc-line" x1="44" y1="44" x2="44" y2="20" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <circle id="sun-arc-dot" cx="44" cy="20" r="4" fill="#f59e0b" />
                         </svg>
                     </div>
                 </div>
@@ -184,12 +189,17 @@
                         </svg>
                     </div>
                     <div class="flex items-center justify-end">
-                        <svg id="moon-arc" viewBox="0 0 96 96" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
-                            <line x1="8" y1="48" x2="88" y2="48" stroke="#94a3b8" stroke-width="2" />
-                            <line x1="48" y1="12" x2="48" y2="18" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
-                            <circle cx="48" cy="48" r="36" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
-                            <line id="moon-arc-line" x1="48" y1="48" x2="48" y2="12" stroke="#475569" stroke-width="2" stroke-linecap="round" />
-                            <circle id="moon-arc-dot" cx="48" cy="12" r="4" fill="#64748b" />
+                        <svg id="moon-arc" viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
+                            <line x1="20" y1="44" x2="68" y2="44" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="44" y1="20" x2="44" y2="25" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+                            <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+                            <text x="44" y="9" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">90°</text>
+                            <text x="15" y="16" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">45°</text>
+                            <text x="6" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#334155">0°</text>
+                            <text x="15" y="72" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-45°</text>
+                            <text x="44" y="81" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-90°</text>
+                            <line id="moon-arc-line" x1="44" y1="44" x2="44" y2="20" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+                            <circle id="moon-arc-dot" cx="44" cy="20" r="4" fill="#64748b" />
                         </svg>
                     </div>
                 </div>
@@ -614,9 +624,9 @@
         }
 
         function computeArcDotCoords(altitudeDeg, activeColor, inactiveColor) {
-            const cxCenter = 48;
-            const cyHorizon = 48;
-            const radius = 36;
+            const cxCenter = 44;
+            const cyHorizon = 44;
+            const radius = 24;
             const clampedAlt = Math.max(-90, Math.min(90, altitudeDeg));
             const rad = clampedAlt * Math.PI / 180;
             const cx = cxCenter - radius * Math.cos(rad);
@@ -640,8 +650,8 @@
                 dot.setAttribute('opacity', coords.opacity);
             }
             if (line) {
-                line.setAttribute('x1', '48');
-                line.setAttribute('y1', '48');
+                line.setAttribute('x1', '44');
+                line.setAttribute('y1', '44');
                 line.setAttribute('x2', coords.cx);
                 line.setAttribute('y2', coords.cy);
                 line.setAttribute('stroke', coords.fill);
@@ -652,12 +662,17 @@
         function getBodyArcSvg(altitudeDeg, activeColor, inactiveColor) {
             const coords = computeArcDotCoords(altitudeDeg, activeColor, inactiveColor);
             const lineMarkup = coords.showLine
-                ? `<line x1="48" y1="48" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.fill}" stroke-width="2" stroke-linecap="round" opacity="${coords.opacity}" />`
+                ? `<line x1="44" y1="44" x2="${coords.cx}" y2="${coords.cy}" stroke="${coords.fill}" stroke-width="2" stroke-linecap="round" opacity="${coords.opacity}" />`
                 : '';
-            return `<svg viewBox="0 0 96 96" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
-                <line x1="8" y1="48" x2="88" y2="48" stroke="#94a3b8" stroke-width="2" />
-                <line x1="48" y1="12" x2="48" y2="18" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
-                <circle cx="48" cy="48" r="36" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+            return `<svg viewBox="0 0 88 88" class="w-20 h-20 flex-shrink-0" aria-hidden="true">
+                <line x1="20" y1="44" x2="68" y2="44" stroke="#94a3b8" stroke-width="2" />
+                <line x1="44" y1="20" x2="44" y2="25" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+                <circle cx="44" cy="44" r="24" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3" />
+                <text x="44" y="9" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">90°</text>
+                <text x="15" y="16" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">45°</text>
+                <text x="6" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#334155">0°</text>
+                <text x="15" y="72" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-45°</text>
+                <text x="44" y="81" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#64748b">-90°</text>
                 ${lineMarkup}
                 <circle cx="${coords.cx}" cy="${coords.cy}" r="4" fill="${coords.fill}" opacity="${coords.opacity}" />
             </svg>`;
